@@ -1,0 +1,51 @@
+﻿@model List<Hospital>
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="h3 mb-1 fw-semibold text-success">Lista de Hospitales por Servidor</h2>
+                    <p class="text-muted mb-0">Consulta los datos disponibles desde la API</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle mb-0" id="tablahospitales">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Dirección</th>
+                            <th>Teléfono</th>
+                            <th>Nº camas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Count != 0)
+                        {
+                            @foreach (Hospital hosp in Model)
+                            {
+                                <tr>
+                                    <td>@hosp.Nombre</td>
+                                    <td>@hosp.Direccion</td>
+                                    <td>@hosp.Telefono</td>
+                                    <td>@hosp.NumeroCamas</td>
+                                    <td>
+                                        <a class="btn btn-primary" asp-action="Detalles" asp-route-idhospital="@hosp.IdHospital">Detalles</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-danger py-4">No se ha podido cargar la lista</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
